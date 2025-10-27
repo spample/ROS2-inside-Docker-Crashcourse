@@ -1,21 +1,49 @@
-# Docker on MacOS
-
-## MacOS Installation Process
-### Install Docker Desktop
+# __Mac/Linux ROS2 Instructions__
+##  Create a Docker Network
 ```
-https://www.docker.com/products/docker-desktop/
+docker network create ros2-net
 ```
-- Choose the correct download file depending on your **CPU**
-- You can check which type of CPU you have by going to the top left of your screen and clicking the '**about**' on your mac book
-##  Test ROS2 Docker
-
+##  Create a Docker Container connected to the Docker Network
 ```
-docker run -it --rm \
-  --net=host \
+docker run -it \
+  --rm \
+  --net=ros2-net \
   -e DISPLAY=$DISPLAY \
   -e QT_QPA_PLATFORM=xcb \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
   utsarobotics/ros2-humble:1.0.0 \
   bash
 ```
-
+## Info Commands
+#### See what packages are in your ROS2
+```
+ros2 pkg list
+```
+####  See what executables are in your ROS2
+```
+ros2 pkg executablesros2 pkg executables
+```
+####  See what executables there are for the turtlesim package
+```
+ros2 pkg executables turtlesim
+```
+##  Running turtlesim!
+#### turtlesim screen
+```
+ros2 run turtlesim turtlesim_node
+```
+## Open a **new terminal/docker-container** with the same docker network
+```
+docker run -it \
+  --rm \
+  --net=ros2-net \
+  -e DISPLAY=$DISPLAY \
+  -e QT_QPA_PLATFORM=xcb \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  utsarobotics/ros2-humble:1.0.0 \
+  bash
+```
+#### turtlesim movement terminal
+```
+ros2 run turtlesim turtle_teleop_key
+```
